@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080d20">
+  <meta name="description" content="Eight images from TJ McGovern’s design work. Browse the floating gallery or scan the grid.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>All Media · TJ McGovern</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./gallery.css">
+  <script type="module" src="./gallery.mjs"></script>
+</head>
+<body>
+  <main id="gallery" data-view="float">
+    <header>
+      <h1>All Media</h1>
+      <a class="byline" href="https://teejmcgovern.com/">TJ McGovern</a>
+      <div class="switch" role="group" aria-label="Gallery view">
+        <button type="button" data-mode="float" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l15-4 1 4M6 11l15-2 1 11-15 1z"/></svg>
+          Float
+        </button>
+        <button type="button" data-mode="grid" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+          Grid
+        </button>
+      </div>
+    </header>
+
+    <section id="stage" aria-label="Project images" aria-roledescription="carousel" aria-describedby="instructions">
+      <noscript>Enable JavaScript to browse, or <a href="https://teejmcgovern.com/work">see the project index</a>.</noscript>
+    </section>
+
+    <footer>
+      <div class="buttons">
+        <button type="button" id="previous" aria-label="Previous image">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span id="count"></span>
+        <button type="button" id="next" aria-label="Next image">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="caption" aria-live="polite" aria-atomic="true">
+        <h2 id="project"></h2>
+        <p id="detail"></p>
+      </div>
+      <a id="case-link" href="https://teejmcgovern.com/work">View project</a>
+    </footer>
+    <p id="instructions">Drag, scroll or use the arrow keys</p>
+  </main>
+</body>
+</html>
