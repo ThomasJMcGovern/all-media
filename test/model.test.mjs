@@ -81,3 +81,12 @@ test('grid gives each print a unique position within the viewport', () => {
     })
   }
 })
+
+test('a thumbnail can jump between two photos from one project without leaving the grid', () => {
+  const grid = update(start, { type: 'view', view: 'grid' })
+  const other = prints.findIndex((p, i) => i > 0 && p.slug === prints[0].slug)
+  assert.ok(other > 0)
+  const selected = update(grid, { type: 'select', index: other })
+  assert.deepEqual(selected, { index: other, view: 'grid' })
+  assert.equal(update(selected, { type: 'view', view: 'float' }).index, other)
+})

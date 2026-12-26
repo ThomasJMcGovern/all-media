@@ -36,6 +36,21 @@ const cards = prints.map((print, i) => {
   return button
 })
 
+const strip = document.querySelector('#thumbnails')
+const thumbnails = prints.map((print, i) => {
+  const thumb = document.createElement('button')
+  thumb.type = 'button'
+  thumb.setAttribute('aria-label', 'Select ' + number(i + 1) + ', ' + print.detail)
+  const image = new Image()
+  image.src = cards[i].firstElementChild.src
+  image.alt = ''
+  image.draggable = false
+  thumb.append(image)
+  thumb.addEventListener('click', () => choose({ type: 'select', index: i }))
+  strip.append(thumb)
+  return thumb
+})
+
 function paint(offset = 0, entering = false) {
   cards.forEach((card, i) => {
     const slot = slots[i]
@@ -61,6 +76,10 @@ function render(entering = false) {
   slots = layout(state, stage.clientWidth, stage.clientHeight)
   cards.forEach((card, i) => {
     const selected = state.index === i
+    thumbnails[i].setAttribute('aria-current', selected)
+    // Keep a visible paper edge even on small, scaled-down images.
+    const edge = state.view === 'grid' ? 3 : selected ? Math.min(9, stage.clientWidth / 75) : 3
+    card.style.setProperty('--edge', edge / slots[i].scale + 'px')
     const label = prints[i].title + ', ' + prints[i].detail
     card.tabIndex = selected ? 0 : -1
     card.setAttribute('aria-current', selected)
